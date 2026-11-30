@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OshiruZine-AI — 2026年11月30日</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+/* ===== リセット ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== カラー変数 ===== */
+:root {
+  --accent:      #C0392B;
+  --accent-dark: #922B21;
+  --text:        #1A1A1A;
+  --text-light:  #555;
+  --border:      #DEDEDE;
+  --bg:          #FFFFFF;
+  --bg-code:     #F4F4F4;
+  --bg-cover:    #1A1A1A;
+}
+
+/* ===== ベース ===== */
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Noto Serif JP', 'Georgia', serif;
+  line-height: 1.9;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== 表紙・ヘッダー ===== */
+.cover {
+  background: var(--bg-cover);
+  color: #fff;
+  text-align: center;
+  padding: 72px 40px 64px;
+}
+
+.cover__title {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  margin-bottom: 20px;
+}
+
+.cover__date {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 8px;
+}
+
+.cover__description {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.8;
+  margin-top: 16px;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ===== コンテナ ===== */
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ===== セクション（目次・記事）===== */
+.toc-section {
+  padding: 56px 0 48px;
+  border-bottom: 2px solid var(--text);
+}
+
+.article-section {
+  padding: 64px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.article-section:last-child {
+  border-bottom: none;
+  padding-bottom: 80px;
+}
+
+/* ===== 見出し ===== */
+h1 {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.45;
+  margin-bottom: 36px;
+  padding-bottom: 18px;
+  border-bottom: 3px solid var(--accent);
+  letter-spacing: 0.02em;
+}
+
+h2 {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 48px 0 16px;
+  padding-left: 14px;
+  border-left: 4px solid var(--accent);
+  letter-spacing: 0.02em;
+}
+
+h3 {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  margin: 32px 0 10px;
+  color: var(--text);
+}
+
+/* ===== 段落・インライン ===== */
+p {
+  margin-bottom: 1.3em;
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+
+strong {
+  font-weight: 700;
+}
+
+em {
+  font-style: italic;
+  color: var(--text-light);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ===== リスト ===== */
+ul, ol {
+  margin: 1em 0 1.4em 1.6em;
+}
+
+li {
+  margin-bottom: 0.5em;
+}
+
+li > ul,
+li > ol {
+  margin-top: 0.3em;
+  margin-bottom: 0.3em;
+}
+
+/* ===== 目次リスト（番号付き） ===== */
+.toc-section ol {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 1rem;
+  line-height: 2;
+}
+
+.toc-section li {
+  margin-bottom: 0.2em;
+}
+
+/* ===== コード ===== */
+code {
+  font-family: 'SFMono-Regular', 'Consolas', 'Menlo', monospace;
+  background: var(--bg-code);
+  padding: 0.1em 0.45em;
+  border-radius: 3px;
+  font-size: 0.85em;
+}
+
+pre {
+  background: #1E1E1E;
+  color: #D4D4D4;
+  padding: 20px 24px;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 1.8em 0;
+  line-height: 1.65;
+}
+
+pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+  font-size: 0.875em;
+}
+
+/* ===== 引用 ===== */
+blockquote {
+  border-left: 4px solid var(--accent);
+  padding: 14px 20px;
+  margin: 1.8em 0;
+  color: var(--text-light);
+  background: #FAFAFA;
+  font-style: italic;
+}
+
+blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* ===== テーブル ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.8em 0;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.9rem;
+}
+
+th {
+  background: var(--text);
+  color: #fff;
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 500;
+}
+
+td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+tr:hover td {
+  background: #FAFAFA;
+}
+
+/* ===== 区切り線 ===== */
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2.5em 0;
+}
+
+/* ===== フッター ===== */
+.footer {
+  text-align: center;
+  padding: 40px 24px;
+  color: var(--text-light);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  border-top: 1px solid var(--border);
+}
+
+/* ===== 印刷・PDF 用スタイル ===== */
+@media print {
+  .cover {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  pre {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  h1, h2, h3 {
+    page-break-after: avoid;
+  }
+
+  .article-section {
+    page-break-before: auto;
+  }
+
+  blockquote {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  a {
+    color: var(--text);
+    text-decoration: none;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- 表紙 -->
+  <div class="cover">
+    <div class="cover__date">2026年11月30日</div>
+    <div class="cover__title">OshiruZine-AI</div>
+    
+    <div class="cover__description">人工知能・機械学習・LLMを中心に、<br>技術トレンドから実用事例まで幅広く扱う技術系雑誌。<br></div>
+    
+  </div>
+
+  <!-- 各セクション（目次・コラム） -->
+  
+  <div class="container">
+    <div class="toc-section">
+      <h1 id="oshiruzine-ai">OshiruZine-AI</h1>
+<p><strong>2026年11月30日 号</strong></p>
+<h2 id="_1">目次</h2>
+<ol>
+<li>Claude Code/Codexでのソフトウェア開発の最新ベストプラクティス　<em>スタンダード（約2000字）</em></li>
+<li>マルチモーダルエージェントの現在地──GUI操作・物理世界へ拡張するAIの設計パターン　<em>特集（約4000字）</em></li>
+<li>EU AI Act全面施行から半年──日本企業が今すぐ対応すべきコンプライアンス実務　<em>スタンダード（約2000字）</em></li>
+<li>LLMの『考える力』はどこまで来たか？ o3-to-o4系推論モデルの進化と限界を5分で掴む　<em>ショート（500〜1000字）</em></li>
+</ol>
+    </div>
+  </div>
+  
+  <div class="container">
+    <div class="article-section">
+      <h1 id="claude-codecodex">Claude Code/Codexでのソフトウェア開発の最新ベストプラクティス</h1>
+<p>2026年も終盤に差しかかり、AIコーディングエージェントの勢力図は大きく塗り替わった。AnthropicのClaude CodeとOpenAIのCodexは、もはや「補助ツール」ではなく「開発チームの一員」として扱われるフェーズに突入している。しかし、これらのツールを"なんとなく"使っているチームと、体系的なベストプラクティスに基づいて運用しているチームとでは、生産性に数倍の差が生まれているのが現実だ。本コラムでは、2026年11月時点で確立されつつある最新の実践知を整理し、明日から使えるノウハウとしてお届けする。</p>
+<h2 id="_1">エージェント型開発の現在地</h2>
+<p>2026年に入り、Claude Code（Claude 4 Opus搭載）とCodex（GPT-5ベース）はいずれもコンテキストウィンドウの大幅拡張、マルチファイル横断編集、自律的なテスト実行・修正ループといった機能を標準装備するようになった。特にClaude Codeは、Anthropicが2026年半ばにリリースした「Projects Memory」機能により、リポジトリ全体の設計意図やアーキテクチャ上の制約をセッションをまたいで保持できるようになった点が画期的だ。一方のCodexも、GitHub Copilot Workspaceとの統合を深め、Issue起票からPRマージまでを一気通貫で処理するワークフローを実現している。</p>
+<p>こうした進化の結果、開発者の役割は「コードを書く人」から「意図を精密に伝え、出力をレビューし、アーキテクチャを統制する人」へと明確にシフトしている。</p>
+<h2 id="_2">プロンプトエンジニアリングから「コンテキストエンジニアリング」へ</h2>
+<p>2025年までは「いかに良いプロンプトを書くか」が焦点だったが、2026年の最前線では<strong>コンテキストエンジニアリング</strong>という概念が主流になりつつある。これは、プロンプト単体の最適化ではなく、エージェントに渡す文脈全体──リポジトリ構造、設計ドキュメント、テスト方針、コーディング規約、過去の意思決定ログ──を体系的に設計・管理するアプローチだ。</p>
+<p>具体的なベストプラクティスとしては以下が挙げられる。</p>
+<ul>
+<li><strong>CLAUDE.md / AGENTS.mdの整備</strong>: リポジトリルートに配置する指示ファイルに、アーキテクチャの概要、使用禁止パターン、テスト方針、依存ライブラリのバージョン制約などを明記する。Claude CodeはCLAUDE.mdを、Codexは.github/AGENTS.mdを優先的に読み込む仕様となっており、このファイルの品質がそのまま出力品質に直結する。</li>
+<li><strong>階層的コンテキスト設計</strong>: モノレポ構成の場合、ルートに全体方針を、各パッケージディレクトリにローカルな制約を記述する多層構造が推奨される。エージェントは作業ディレクトリに最も近い指示ファイルを優先的に解釈するため、粒度の制御が可能になる。</li>
+<li><strong>ネガティブ指示の明示</strong>: 「○○を使うな」「このディレクトリは変更するな」といった禁止事項の明記は、ポジティブ指示以上に効果が高い。エージェントの暴走を防ぐガードレールとして機能する。</li>
+</ul>
+<h2 id="_3">自律ループの制御と人間のレビュー設計</h2>
+<p>Claude CodeもCodexも、テスト失敗→原因分析→修正→再テストという自律ループを回せるようになった。しかし、無制限にループを回させると、局所最適な修正を積み重ねた結果、設計が大きく歪むケースが報告されている。</p>
+<p>現時点でのベストプラクティスは、<strong>ループ回数の上限設定</strong>と<strong>チェックポイントレビュー</strong>の組み合わせだ。Claude Codeでは<code>--max-iterations</code>フラグで自律修正の上限を指定でき、3〜5回が実務上の推奨値とされている。それを超えて解決できない問題は、設計レベルの判断が必要なシグナルとして人間にエスカレーションする運用が定着しつつある。</p>
+<p>また、差分レビューの効率化も重要だ。エージェントが生成した変更が数百行に及ぶ場合、従来のdiffベースのレビューでは見落としが発生しやすい。2026年後半に普及し始めた<strong>意図サマリー付きPR</strong>──エージェントが「なぜこの変更をしたか」を構造化して記述するフォーマット──を活用することで、レビュー効率は大幅に向上する。</p>
+<h2 id="tdad">テスト駆動エージェント開発（TDAD）の台頭</h2>
+<p>エージェント型開発と最も相性が良い開発手法として、<strong>テスト駆動エージェント開発（Test-Driven Agent Development）</strong>が注目を集めている。手順はシンプルだ。</p>
+<ol>
+<li>人間がテストケース（期待する振る舞いの仕様）を先に書く</li>
+<li>エージェントに実装を委ねる</li>
+<li>テストがすべてパスするまでエージェントが自律的に修正する</li>
+<li>人間が設計品質とコードの可読性をレビューする</li>
+</ol>
+<p>このアプローチの利点は、「何を作るか」の定義を人間が握り、「どう作るか」の探索をエージェントに任せるという明確な責務分離にある。テストが仕様書として機能するため、曖昧なプロンプトに起因する手戻りが劇的に減少する。</p>
+<h2 id="_4">セキュリティとガバナンスの新常識</h2>
+<p>エージェントがコードを自律生成する時代において、サプライチェーンセキュリティの重要性はかつてないほど高まっている。2026年に入り、エージェントが未検証の外部パッケージを導入してしまうインシデントが複数報告された。対策として、許可リスト方式での依存関係管理、エージェント生成コードに対するSAST/DASTの自動実行、そしてSBOM（Software Bill of Materials）の自動生成をCI/CDパイプラインに組み込むことが標準的なプラクティスとなっている。</p>
+<p>また、ライセンスコンプライアンスの観点から、エージェントが学習データ由来のコードを混入させるリスクへの対策も進んでいる。Claude Codeの「Citation Mode」やCodexの「Attribution Check」機能を有効化し、既知のOSSコードとの類似度を自動検出する運用が推奨される。</p>
+<h2 id="_5">まとめ──エージェント時代のエンジニアの価値</h2>
+<p>Claude CodeやCodexを最大限に活用するための鍵は、ツールの使い方そのものよりも、<strong>ツールに正確な文脈を与える設計力</strong>と<strong>出力を正しく評価する審美眼</strong>にある。コンテキストエンジニアリングの整備、自律ループの適切な制御、テスト駆動による仕様の明確化、セキュリティガバナンスの自動化──これらを組み合わせることで、エージェントは真に信頼できる開発パートナーとなる。</p>
+<p>コードを書く速度で差別化する時代は終わった。これからは、AIエージェントを含むチーム全体のアウトプット品質を最大化できるエンジニアこそが、最も価値のある存在になるだろう。</p>
+    </div>
+  </div>
+  
+  <div class="container">
+    <div class="article-section">
+      <h1 id="guiai">マルチモーダルエージェントの現在地──GUI操作・物理世界へ拡張するAIの設計パターン</h1>
+<p>あなたが朝、PCを立ち上げる。すると画面上のエージェントが、昨夜届いたSlackの未読を要約し、Jiraのチケットを優先度順に並べ替え、カレンダーの空きを見つけてミーティングをリスケジュールし、必要な資料をGoogle Driveから開いて待っている──。2026年も終わりに差しかかった今、これは「未来のビジョン」ではなく、一部のアーリーアダプターが実際に運用しているワークフローだ。</p>
+<p>AIエージェントは、テキストを返す「チャットボット」から、画面を見て、クリックし、ドラッグし、物理世界のロボットを動かす「行動する存在」へと明確に転換した。本稿では、2026年に急速に立ち上がったマルチモーダルエージェントのアーキテクチャを体系的に整理し、GUI操作からembodied AIまで、その設計パターンと実装上の課題を深掘りする。</p>
+<h2 id="20263">2026年に何が変わったか──3大ファミリーの動向</h2>
+<p>2026年は、主要LLMプロバイダーがそろって「エージェントのアクション能力」を製品レベルで解放した年として記憶されるだろう。</p>
+<p><strong>Anthropicの「Computer Use」の進化。</strong> 2024年末にベータ公開されたClaudeのComputer Use機能は、2025年を通じてスクリーンショットベースのGUI認識精度を大幅に向上させ、2026年前半にはClaude 4ファミリーで「Agentic Desktop」として正式GA（一般提供）に至った。特筆すべきは、単なるスクリーンショット解析にとどまらず、OSのアクセシビリティAPI（a11y tree）とビジョン入力を動的に切り替えるハイブリッドアーキテクチャを採用した点だ。これにより、ピクセル座標のずれに起因する誤クリック率が従来比で約70%削減されたと報告されている。</p>
+<p><strong>GoogleのProject Mariner / Geminiエージェント。</strong> Gemini 2.5系列で投入されたProject Marinerは、Chromeブラウザ内でのマルチステップ操作に特化し、2026年半ばにはAndroid端末でのクロスアプリ操作にまで拡張された。Googleの強みは、Chrome DevTools Protocol（CDP）やAndroidのUI Automatorといった既存のプラットフォームAPIを深く統合できる点にあり、純粋なビジョンベースのアプローチよりも高速かつ確実な操作を実現している。</p>
+<p><strong>OpenAIのOperator / CUA（Computer-Using Agent）。</strong> 2025年初頭にリリースされたOperatorは、当初はブラウザ操作に限定されていたが、GPT-5世代のモデルと組み合わせることで、2026年にはデスクトップアプリケーション全般への操作が可能になった。特にCUA（Computer-Using Agent）APIの公開により、サードパーティの開発者がエージェントのアクション空間をカスタム定義できるようになったことは、エコシステム形成の観点から大きい。</p>
+<p>三者に共通するのは、<strong>「見て、理解して、操作する」というループをモデルネイティブに実行できるようになった</strong>という事実だ。</p>
+<h2 id="3">アーキテクチャの類型──3つの設計パターン</h2>
+<p>現時点でマルチモーダルエージェントのGUI操作アーキテクチャは、大きく3つのパターンに分類できる。</p>
+<h3 id="1screenshot-to-action">パターン1：ピュアビジョン型（Screenshot-to-Action）</h3>
+<p>スクリーンショットをそのままマルチモーダルLLMに入力し、画面上のどこをクリック・タイプすべきかをモデルが直接推論するアプローチ。AnthropicのComputer Useの初期実装や、オープンソースのCogAgentがこの系譜に属する。</p>
+<p><strong>利点</strong>はプラットフォーム非依存であること。OS、アプリ、Webを問わず、「画面が見える」ならば操作できる。<strong>課題</strong>は精度とレイテンシだ。高解像度スクリーンショットの処理にはトークンを大量に消費し、ピクセル座標の推定誤差がUXを直接毀損する。また、動的にレイアウトが変わるアプリケーション（レスポンシブWebなど）では、同じ操作でもフレームごとにターゲット座標が変動するため、堅牢性に欠ける場面がある。</p>
+<h3 id="2apidom-a11y-tree-platform-api">パターン2：構造化API型（DOM / a11y tree / Platform API）</h3>
+<p>ブラウザのDOMツリー、OSのアクセシビリティツリー、あるいはアプリ固有のAPIを通じて、画面の構造化された表現を取得し、それに基づいて操作命令を生成するアプローチ。GoogleのProject MarinerがCDPを活用するのはこの典型であり、MicrosoftのUIA（UI Automation）フレームワークを使ったWindowsエージェントの研究プロジェクトもここに分類される。</p>
+<p><strong>利点</strong>は操作の正確性と速度。要素をセマンティックに特定できるため、座標のずれという問題が原理的に発生しない。<strong>課題</strong>は汎用性の制約だ。APIが提供されていないアプリケーション（レガシーなデスクトップソフト、カスタム描画されたUIなど）では機能しない。また、DOMやa11yツリーが巨大な場合、コンテキストウィンドウを圧迫する。</p>
+<h3 id="3vision-structure-fusion">パターン3：ハイブリッド型（Vision + Structure Fusion）</h3>
+<p>2026年現在、最も実用的かつ主流になりつつあるのがこのパターンだ。まずa11yツリーやDOMで構造情報を取得し、それが不十分な場合（要素にラベルがない、カスタムキャンバスが使われているなど）にビジョンベースのフォールバックを行う。ClaudeのAgentic DesktopやOpenAIのCUA最新版がこの設計を採用している。</p>
+<p>実装上のポイントは、<strong>二つの入力モダリティをいつ、どのように切り替えるかの判断ロジック</strong>だ。単純なルールベース（a11yツリーに対象要素が見つからなければビジョンに切り替える）から、メタコントローラーとしての小型LLMがモダリティ選択自体を推論する方式まで、いくつかのバリエーションが報告されている。</p>
+<h2 id="_1">自律性のスペクトラム──どこまでエージェントに任せるか</h2>
+<p>GUI操作エージェントの設計において、技術的な正確性と同等以上に重要なのが「自律性のレベル設計」だ。ここでは、業界で事実上の共通言語になりつつあるレベル分類を整理する。</p>
+<ul>
+<li><strong>Level 1：Single-step Assist</strong> – ユーザーの明示的な指示に対し、1ステップの操作を提案・実行する。「このボタンをクリックして」レベル。</li>
+<li><strong>Level 2：Multi-step Task Execution</strong> – 「この表をCSVでダウンロードしてSlackに投稿して」のような、複数ステップの定型タスクを自律的に遂行する。現在の商用エージェントの多くがこのレベル。</li>
+<li><strong>Level 3：Goal-directed Planning with Recovery</strong> – 高レベルの目標（「来月のマーケティング予算を前年比で分析するレポートを作って」）を受け、タスク分解・実行・エラーリカバリまで自律的に行う。2026年後半、限定的なドメインで実用化が始まっている。</li>
+<li><strong>Level 4：Proactive Autonomous Agent</strong> – ユーザーの明示的な指示なしに、コンテキストを監視し、必要なアクションを先回りして実行する。冒頭に描いたシナリオがこれに近いが、信頼性とセキュリティの課題から、本格的な普及はまだ先だ。</li>
+</ul>
+<p>重要なのは、レベルが上がるほど<strong>「確認ループ（human-in-the-loop）」の設計</strong>がクリティカルになるということだ。Level 3以上では、エージェントが意図しない操作（メールの誤送信、ファイルの削除など）を行った場合の影響が大きい。現在のベストプラクティスは、<strong>不可逆な操作（送信・削除・購入など）の前に必ず人間の承認を求める「ゲート」を設けること</strong>、そして<strong>操作のサンドボックス実行→差分プレビュー→承認→本番適用</strong>という段階的コミットモデルを採用することだ。</p>
+<h2 id="embodied-ai">物理世界への拡張──Embodied AIとの接続</h2>
+<p>マルチモーダルエージェントの射程は、画面の中にとどまらない。2026年、最もエキサイティングなフロンティアは<strong>embodied AI──物理世界で行動するロボットとLLMの統合</strong>だ。</p>
+<p>Google DeepMindのRT-X系列は、大規模なロボット操作データセットで事前学習されたビジョン-言語-アクションモデル（VLA: Vision-Language-Action Model）を提供し、異なるロボットハードウェア間での転移学習を現実的なものにした。2026年に入ってからは、Geminiのマルチモーダル推論をリアルタイムでロボットのプランニングに組み込む「Gemini Robotics」の研究成果が相次いで発表されている。</p>
+<p>ここで興味深いのは、<strong>GUI操作エージェントとembodied AIが、アーキテクチャレベルで収斂しつつある</strong>という点だ。両者に共通する設計要素を挙げよう。</p>
+<ol>
+<li><strong>観測（Observation）</strong>：スクリーンショット or カメラ映像 → マルチモーダルエンコーダで統一的に処理</li>
+<li><strong>状態理解（State Understanding）</strong>：画面上のUI要素の認識 or 物理空間のオブジェクト認識 → セマンティックな状態表現への変換</li>
+<li><strong>計画（Planning）</strong>：タスク分解・サブゴール設定 → LLMの推論能力を活用</li>
+<li><strong>行動（Action）</strong>：マウス/キーボード操作 or ロボットの関節制御 → 低レベルアクションへのマッピング</li>
+<li><strong>フィードバック（Feedback）</strong>：操作後のスクリーンショット取得 or センサーフィードバック → 次の観測ループへ</li>
+</ol>
+<p>この「Observe → Understand → Plan → Act → Feedback」のループは、GUIエージェントでもロボティクスでも本質的に同一であり、差異はアクション空間の次元数と物理的制約の有無にある。この認識が広がったことで、<strong>統一的なエージェントフレームワーク</strong>の研究が加速している。</p>
+<h2 id="_2">実装上の課題と現実的なハードル</h2>
+<p>理想的なアーキテクチャと現実のギャップは、まだ小さくない。実装者が直面する主要な課題を整理する。</p>
+<p><strong>レイテンシ。</strong> GUI操作は「人間が待てる速度」で実行される必要がある。しかし、高解像度スクリーンショットの解析 → 推論 → アクション生成のループは、現状のクラウドAPI経由では1ステップあたり2〜5秒かかることが多い。10ステップのタスクなら30〜50秒。人間が手でやれば15秒で終わる操作にこれだけかかると、実用上の価値が大きく損なわれる。エッジ推論やモデルの軽量化、あるいは複数ステップを一括で計画して並列実行する「バッチアクション」の研究が進んでいるが、決定的な解決には至っていない。</p>
+<p><strong>ロバストネス。</strong> UIは更新される。昨日まで動いていたエージェントが、アプリのアップデートでボタンの位置が変わった瞬間に破綻する。これはRPAの世界が長年苦しんできた問題であり、LLMベースのエージェントはビジョン理解によってある程度のロバストネスを獲得したが、完全ではない。</p>
+<p><strong>セキュリティとプライバシー。</strong> エージェントが画面を「見る」ということは、スクリーンショットに映り込むパスワード、個人情報、機密データもモデルに入力されるということだ。クラウドAPIに送信する場合のデータガバナンスは、エンタープライズ採用における最大のボトルネックの一つだ。ローカル推論やConfidential Computingの適用が模索されているが、性能とのトレードオフが残る。</p>
+<p><strong>評価基準の未成熟。</strong> マルチステップのGUI操作タスクを定量的に評価するベンチマーク（OSWorld、WebArena、AndroidWorldなど）は2025〜2026年に急速に整備されたが、実世界のタスクの複雑さと多様性を十分にカバーしているとは言い難い。特に、エラーリカバリ能力や、想定外の状況への対応力を測る指標はまだ発展途上だ。</p>
+<h2 id="_3">テキスト応答から「行動する存在」へ──転換の意味</h2>
+<p>最後に、この転換が持つ本質的な意味を考えたい。</p>
+<p>LLMが「テキストを返す」だけの存在だった時代、AIの出力と現実世界の間には必ず人間が介在していた。AIが作った文章を人間がコピー&amp;ペーストし、AIが提案したコードを人間がデプロイし、AIが立てた計画を人間が実行する。この「人間というインターフェース」がボトルネックであると同時に、安全弁でもあった。</p>
+<p>マルチモーダルエージェントがGUIを操作し、物理世界のロボットを動かすとき、この安全弁の一部が取り除かれる。それは生産性の劇的な向上を意味すると同時に、エンジニアリングの責任範囲が「正しい答えを返すこと」から<strong>「正しい行動をとること」</strong>へと拡張されることを意味する。</p>
+<p>私たちはいま、AIシステムの設計において、自然言語処理やコンピュータビジョンの精度向上だけでなく、<strong>行動の安全性・可逆性・説明可能性</strong>という、ロボティクスや制御工学が長年取り組んできた課題と正面から向き合う時代に入った。</p>
+<p>2026年は、AIが「考える機械」から「行動する機械」へと本格的に移行した年として記録されるだろう。その設計パターンを理解し、適切に実装できるエンジニアの需要は、今後さらに高まるはずだ。読者諸氏がこの転換点において、設計の最前線に立つことを願っている。</p>
+    </div>
+  </div>
+  
+  <div class="container">
+    <div class="article-section">
+      <h1 id="eu-ai-act">EU AI Act全面施行から半年──日本企業が今すぐ対応すべきコンプライアンス実務</h1>
+<p>「うちはEU域内に拠点がないから関係ない」──もしまだそう考えているなら、すでに危険水域に入っている。2026年8月2日、EU AI Act（人工知能規則）の汎用AIモデル（GPAI）規制を含む全条項が全面適用となった。施行から約4か月が経過した今、欧州委員会のAIオフィスは最初の調査案件に着手したとされ、域外企業であっても域内のユーザーにサービスを提供する限り規制の射程に入るという「域外適用」の原則が、いよいよ現実の執行フェーズに入った。本コラムでは、日本企業のエンジニア・研究者が"今日から"取り組むべき実務ポイントを整理する。</p>
+<h2 id="eu">域外適用の射程──「EU向けサービス」の境界線はどこか</h2>
+<p>EU AI Actの適用対象は、EU域内に拠点を持つ事業者だけではない。第2条が明確に定めるとおり、<strong>AIシステムのアウトプットがEU域内で使用される場合</strong>、開発者・提供者の所在地にかかわらず規制が及ぶ。たとえば日本国内で開発したSaaSのAI機能を欧州顧客に提供しているケース、あるいはオープンソースのGPAIモデルをHugging Face等で公開し欧州からダウンロードされるケースも対象となり得る。</p>
+<p>2026年10月に欧州委員会AIオフィスが公開したガイダンスでは、「サービス利用規約にEU加盟国の言語が含まれる」「EU域内からのアクセスをブロックしていない」といった事実が域内提供の推定根拠になると明示された。自社のサービスがこの基準に該当するか、まずは棚卸しを行うことが最初のステップだ。</p>
+<h2 id="4">リスク分類──4段階の実務的な判断基準</h2>
+<p>EU AI Actは、AIシステムを<strong>禁止（Unacceptable）・ハイリスク・限定リスク・最小リスク</strong>の4段階に分類する。エンジニアが最も頭を悩ませるのは「自社システムがハイリスクに該当するか否か」の線引きだろう。</p>
+<p>ハイリスクに該当する類型はAnnex IIIに列挙されており、採用選考の自動スクリーニング、信用スコアリング、法執行目的の生体認証などが代表例だ。ここで注意すべきは、2026年8月の全面適用に合わせてAnnex IIIが改訂され、<strong>教育分野における適応学習システム</strong>や<strong>医療トリアージの意思決定支援</strong>が新たに明示的に追加された点である。日本のEdTech企業やヘルスケアAIスタートアップにとっては見逃せない変更だ。</p>
+<p>実務上の判断フローとしては、①Annex IIIのユースケース一覧との照合、②「自然人の健康・安全・基本的権利に重大な影響を及ぼすか」の実質判断、③意図された用途だけでなく<strong>合理的に予見可能な誤用</strong>も考慮する、という3ステップが推奨される。判断に迷う場合は、EU域内の法定代理人（Authorised Representative）や外部法律事務所との連携が不可欠だ。</p>
+<h2 id="ai">汎用AIモデル規制──透明性レポートの書き方</h2>
+<p>GPAI規制は、すべての汎用AIモデル提供者に対して<strong>技術文書の作成と透明性レポートの公開</strong>を義務づけている。2026年9月にAIオフィスが公表した「GPAI Code of Practice（実施規範）最終版」では、報告すべき項目が具体化された。エンジニアにとって特に重要なのは以下の3点だ。</p>
+<ol>
+<li><strong>学習データの概要記述</strong>：データセットの出所、規模、フィルタリング手法、著作権処理の方針を記載する。個別のデータポイントの開示までは求められないが、「十分に詳細な要約（sufficiently detailed summary）」という表現が示すとおり、曖昧な一行説明では不十分と見なされるリスクがある。</li>
+<li><strong>計算資源とエネルギー消費</strong>：学習に要したFLOPs、使用ハードウェア、推定エネルギー消費量とCO₂排出量の報告が求められる。2026年10月には報告テンプレートのドラフトが公開されており、早期に社内計測パイプラインを構築しておきたい。</li>
+<li><strong>下流リスク評価</strong>：モデルが組み込まれる可能性のあるアプリケーションにおけるリスクを予見し、既知の限界やバイアスをドキュメント化する。ここではレッドチーミングの結果を引用する形式が推奨されている。</li>
+</ol>
+<p>さらに、<strong>システミックリスク</strong>を持つと分類されたGPAIモデル（累積計算量が10²⁵ FLOPsを超えるモデル等）には、敵対的テストの実施、重大インシデントの報告義務、サイバーセキュリティ保護措置など追加要件が課される。大規模基盤モデルを自社開発している企業は、この閾値に照らした自己評価を速やかに行う必要がある。</p>
+<h2 id="_1">国内ガイドラインとの差分──「ソフトロー」と「ハードロー」のギャップ</h2>
+<p>日本では2024年4月に策定された「AI事業者ガイドライン」が主要な指針だが、これはあくまで法的拘束力を持たないソフトローである。一方、EU AI Actはハードローであり、違反には<strong>最大3,500万ユーロまたは全世界年間売上の7%</strong>という制裁金が科される。</p>
+<p>実務上の最大の差分は「事前適合性評価」の有無だ。日本のガイドラインはリスクベースのセルフアセスメントを推奨するにとどまるが、EU AI Actではハイリスクシステムに対してCEマーキング取得に相当する<strong>適合性評価手続き</strong>が義務となる。さらに、EU域内への上市後も市場監視当局による事後監査が行われるため、一度きりの対応では足りない。継続的モニタリングとドキュメント更新の体制構築が求められる。</p>
+<p>2026年秋の臨時国会では、日本政府が「AI基本法案」の策定に向けた検討状況を報告した。経済産業省を中心にEU AI Actとの相互運用性を意識した制度設計が進んでいると伝えられているが、成立・施行時期は未定だ。したがって当面は、EU AI Actへの対応を「グローバル基準」として先行実装し、将来の国内法制にも備えるアプローチが合理的だろう。</p>
+<h2 id="3">エンジニアが今日から始める3つのアクション</h2>
+<p>最後に、現場レベルで即着手できるアクションを3つに絞って提示する。</p>
+<ol>
+<li><strong>AI資産インベントリの作成</strong>：自社が開発・利用するAIシステムを一覧化し、EU向け提供の有無とリスク分類を仮判定する。これがすべての対応の出発点になる。</li>
+<li><strong>技術文書テンプレートの整備</strong>：AIオフィスが公開したGPAI実施規範のテンプレートをベースに、学習データ記述・性能評価・リスク評価の文書フォーマットを社内標準化する。</li>
+<li><strong>社内勉強会の開催</strong>：法務・プロダクト・MLエンジニアの三者が同じテーブルにつく場を設ける。規制対応はクロスファンクショナルな課題であり、エンジニアだけ、法務だけでは完結しない。</li>
+</ol>
+<p>EU AI Actは「規制」であると同時に、AIの信頼性を設計段階から組み込む<strong>エンジニアリング規律</strong>でもある。対応コストを嘆く前に、これを品質と競争力の源泉に転換する発想が、2027年以降のグローバル市場で日本企業が生き残る鍵になるはずだ。</p>
+    </div>
+  </div>
+  
+  <div class="container">
+    <div class="article-section">
+      <h1 id="llm-o3-to-o45">LLMの『考える力』はどこまで来たか？ o3-to-o4系推論モデルの進化と限界を5分で掴む</h1>
+<p>「LLMに考えさせる」時代が、ここへ来て一気に加速している。2026年後半、OpenAI o4-mini / o4、DeepSeek-R2、Google Gemini 2.5 Pro――推論特化モデルが立て続けにリリースされ、ベンチマークの数字は毎月のように塗り替えられている。本コラムでは、この激動をコンパクトに整理する。</p>
+<h2 id="o3o4">o3→o4で何が変わったか</h2>
+<p>2025年初頭に登場した o3 は、Chain-of-Thought（CoT）を内部的に深く展開する「推論時コンピュート・スケーリング」で注目を集めた。2026年春〜夏にかけて投入された <strong>o4-mini</strong> および <strong>o4</strong> では、次の進化が確認されている。</p>
+<ul>
+<li><strong>推論ステップの効率化</strong>：同等の精度を、o3比で約40〜50%少ないトークン消費で到達。内部的にCoTの枝刈りと圧縮が大幅に改善されたとみられる。</li>
+<li><strong>ツール使用との統合</strong>：Pythonサンドボックスやブラウジングを推論ループ内で自律的に呼び出す設計が標準化され、コード実行を伴う数学証明やデータ分析タスクの正答率が飛躍的に向上した。</li>
+<li><strong>マルチモーダル推論</strong>：画像・図表を含む科学問題への対応がネイティブ化。GPQA Diamond（大学院レベル科学QA）では o4 が <strong>75%超</strong> のスコアを記録し、o3 の約65%から大幅に伸長した。</li>
+</ul>
+<h2 id="o4-vs-deepseek-r2-vs-gemini-25-pro">ベンチマーク速報：o4 vs DeepSeek-R2 vs Gemini 2.5 Pro</h2>
+<p>2026年10月時点で公開・再現されたスコアを概観すると、以下のような構図となっている。</p>
+<table>
+<thead>
+<tr>
+<th>ベンチマーク</th>
+<th>o4</th>
+<th>DeepSeek-R2</th>
+<th>Gemini 2.5 Pro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AIME 2025（数学）</td>
+<td>約92%</td>
+<td>約88%</td>
+<td>約85%</td>
+</tr>
+<tr>
+<td>SWE-bench Verified（コード）</td>
+<td>約70%</td>
+<td>約65%</td>
+<td>約63%</td>
+</tr>
+<tr>
+<td>GPQA Diamond（科学）</td>
+<td>約76%</td>
+<td>約72%</td>
+<td>約74%</td>
+</tr>
+</tbody>
+</table>
+<p>数学・コードでは o4 がリードするが、DeepSeek-R2 はオープンウェイトかつ低コストで肉薄しており、コストパフォーマンスでは最有力候補だ。Gemini 2.5 Pro は100万トークン級のロングコンテキストとの複合タスクで独自の強みを見せる。</p>
+<h2 id="cot">残る課題――CoTの長大化とコスト</h2>
+<p>推論モデル最大のボトルネックは依然として <strong>コスト</strong> だ。o4 の難問モードでは1クエリあたり数万〜十数万トークンの内部思考が生成され、API料金は通常モデルの10倍以上に膨らむケースがある。さらに、CoTが長大化するほどレイテンシも増大し、リアルタイム応答が求められるプロダクションへの組み込みにはまだハードルが高い。</p>
+<p>また、推論ステップが長くなると途中で論理が逸脱する「推論ドリフト」も報告されており、自己検証メカニズムの信頼性は発展途上にある。</p>
+<h2 id="_1">選定指針：どのモデルをいつ使うか</h2>
+<ul>
+<li><strong>精度最優先（研究・競技数学）</strong> → o4（高コスト許容時）</li>
+<li><strong>コスト効率・自社ホスト</strong> → DeepSeek-R2（オープンウェイト）</li>
+<li><strong>超長文コンテキスト＋推論</strong> → Gemini 2.5 Pro</li>
+<li><strong>低レイテンシ・日常タスク</strong> → o4-mini またはクラシックLLM</li>
+</ul>
+<p>推論モデルは「万能な賢さ」ではなく、<strong>タスク特性とコストの関数</strong> で選ぶ時代に入った。次の四半期もモデル競争は続く。読者の皆さんには、ベンチマーク数値だけでなく「自分のユースケースでの実測」を武器に、最適解を掴んでほしい。</p>
+    </div>
+  </div>
+  
+
+  <!-- フッター -->
+  <div class="footer">
+    OshiruZine-AI &nbsp;|&nbsp; 2026年11月30日 &nbsp;|&nbsp; Generated by AI
+  </div>
+
+</body>
+</html>
